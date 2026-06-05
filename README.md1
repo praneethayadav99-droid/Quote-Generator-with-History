@@ -1,0 +1,104 @@
+import random
+import os
+
+quotes = [
+    "Success is not final; failure is not fatal: It is the courage to continue that counts. – Winston Churchill",
+    "Believe you can and you're halfway there. – Theodore Roosevelt",
+    "The future depends on what you do today. – Mahatma Gandhi",
+    "Dream big and dare to fail. – Norman Vaughan",
+    "Do what you can, with what you have, where you are. – Theodore Roosevelt",
+    "Stay hungry, stay foolish. – Steve Jobs",
+    "The best way to predict the future is to create it. – Peter Drucker",
+    "Your limitation—it's only your imagination.",
+    "Push yourself, because no one else is going to do it for you.",
+    "Great things never come from comfort zones."
+]
+
+history = []
+
+
+def generate_quote():
+    quote = random.choice(quotes)
+    history.append(quote)
+
+    print("\n" + "=" * 60)
+    print("QUOTE OF THE MOMENT")
+    print("=" * 60)
+    print(quote)
+    print("=" * 60)
+
+    save = input("\nSave this quote to favorites? (y/n): ").lower()
+
+    if save == "y":
+        with open("favorite_quotes.txt", "a", encoding="utf-8") as file:
+            file.write(quote + "\n")
+        print("Quote saved successfully!")
+
+
+def view_history():
+    if not history:
+        print("\nNo quotes generated yet.")
+        return
+
+    print("\n=== Quote History ===")
+    for i, quote in enumerate(history, start=1):
+        print(f"{i}. {quote}")
+
+
+def view_favorites():
+    if not os.path.exists("favorite_quotes.txt"):
+        print("\nNo favorite quotes found.")
+        return
+
+    print("\n=== Favorite Quotes ===")
+
+    with open("favorite_quotes.txt", "r", encoding="utf-8") as file:
+        content = file.readlines()
+
+    if not content:
+        print("No saved quotes.")
+    else:
+        for i, quote in enumerate(content, start=1):
+            print(f"{i}. {quote.strip()}")
+
+
+def clear_history():
+    history.clear()
+    print("\nQuote history cleared.")
+
+
+def menu():
+    while True:
+        print("\n" + "=" * 50)
+        print("     QUOTE GENERATOR WITH HISTORY")
+        print("=" * 50)
+        print("1. Generate Quote")
+        print("2. View Quote History")
+        print("3. View Favorite Quotes")
+        print("4. Clear History")
+        print("5. Exit")
+
+        choice = input("\nEnter your choice: ")
+
+        if choice == "1":
+            generate_quote()
+
+        elif choice == "2":
+            view_history()
+
+        elif choice == "3":
+            view_favorites()
+
+        elif choice == "4":
+            clear_history()
+
+        elif choice == "5":
+            print("\nThank you for using Quote Generator!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
+
+
+if __name__ == "__main__":
+    menu()

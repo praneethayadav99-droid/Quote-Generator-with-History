@@ -1,0 +1,99 @@
+# 📜 Quote Generator with History
+
+## Overview
+
+Quote Generator with History is a Python-based application that generates random inspirational and motivational quotes. The application maintains a history of generated quotes and allows users to save their favorite quotes for future reference.
+
+This project demonstrates Python fundamentals such as randomization, file handling, lists, functions, and menu-driven programming.
+
+---
+
+## Features
+
+* Generate random quotes
+* Maintain quote history
+* Save favorite quotes
+* View saved quotes
+* Clear quote history
+* User-friendly command-line interface
+
+---
+
+## Technologies Used
+
+* Python 3.x
+* Random Module
+* File Handling
+* Lists
+* Functions
+
+---
+
+## Project Structure
+
+```text
+quote-generator-with-history/
+│
+├── main.py
+├── favorite_quotes.txt
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## How to Run
+
+### Clone Repository
+
+```bash
+git clone https://github.com/yourusername/quote-generator-with-history.git
+```
+
+### Navigate to Project
+
+```bash
+cd quote-generator-with-history
+```
+
+### Run Application
+
+```bash
+python main.py
+```
+
+---
+
+## Sample Output
+
+```text
+============================================================
+QUOTE OF THE MOMENT
+============================================================
+Believe you can and you're halfway there.
+- Theodore Roosevelt
+============================================================
+```
+
+---
+
+## Future Enhancements
+
+* GUI using Tkinter
+* Daily quote notifications
+* Category-based quotes
+* Quote search functionality
+* SQLite database integration
+* Web version using Flask
+
+---
+
+## Learning Outcomes
+
+* Python fundamentals
+* Working with lists
+* Random data generation
+* File handling
+* Menu-driven applications
+* Data persistence
+
